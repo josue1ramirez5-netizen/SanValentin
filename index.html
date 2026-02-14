@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>San Valentín 💘</title>
+
+  <style>
+    :root{
+      --bg1:#ffdde7;
+      --bg2:#fff1f7;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --accent:#ff3b7a;
+    }
+    *{box-sizing:border-box}
+    body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 20% 10%, var(--bg2), transparent 60%),
+    radial-gradient(1200px 700px at 80% 20%, #ffe3f0, transparent 60%),
+    linear-gradient(135deg, var(--bg1), #fff);
+  min-height:100vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:40px 24px;
+  position:relative;
+}
+
+
+    /* Fondo romántico: corazones flotando */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      opacity:.35;
+      filter: blur(.2px);
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      font-size:18px;
+      animation: floatUp linear infinite;
+      user-select:none;
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(25vh) translateX(0) rotate(0deg); opacity:0; }
+      10%{opacity:1}
+      to{ transform: translateY(-110vh) translateX(40px) rotate(30deg); opacity:0; }
+    }
+
+    /* Decoraciones (lazos y flores) */
+    .deco{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:1;
+      opacity:.9;
+    }
+    .deco .corner{
+      position:absolute;
+      font-size:44px;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.10));
+      opacity:.95;
+      transform: rotate(-8deg);
+    }
+    .deco .tl{ top:14px; left:14px; }
+    .deco .tr{ top:14px; right:14px; transform: rotate(10deg); }
+    .deco .bl{ bottom:14px; left:14px; transform: rotate(8deg); }
+    .deco .br{ bottom:14px; right:14px; transform: rotate(-10deg); }
+
+    /* Tarjeta principal */
+    .card{
+      width:min(780px, 96vw);
+      background:var(--card);
+      backdrop-filter: blur(12px);
+      border:1px solid #ffffff88;
+      border-radius:26px;
+      box-shadow: 0 22px 70px rgba(0,0,0,.14);
+      padding:28px 28px 22px;
+      position:relative;
+      overflow:hidden;
+      z-index:2;
+    }
+
+    /* Brillitos suaves dentro de la tarjeta */
+    .sparkle{
+      position:absolute;
+      inset:-80px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,.55), transparent 40%),
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,.35), transparent 45%),
+        radial-gradient(circle at 70% 80%, rgba(255,255,255,.25), transparent 45%);
+      pointer-events:none;
+      transform: rotate(6deg);
+      opacity:.75;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid #f2c0d3;
+      font-weight:700;
+      box-shadow: 0 10px 30px rgba(255,59,122,.12);
+      position:relative;
+      z-index:2;
+    }
+
+    h1{
+      margin:16px 0 8px;
+      font-size:clamp(26px, 3.5vw, 42px);
+      letter-spacing:-.02em;
+      position:relative;
+      z-index:2;
+    }
+    p{
+      margin:0 0 18px;
+      opacity:.9;
+      line-height:1.55;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Botones */
+    .btnRow{
+      position:relative;
+      height:190px;
+      margin-top:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:160px;
+      flex-wrap:wrap;
+      z-index:2;
+    }
+    button{
+      border:0;
+      cursor:pointer;
+      padding:14px 22px;
+      border-radius:18px;
+      font-weight:800;
+      font-size:16px;
+      transition: transform .12s ease, filter .12s ease;
+      box-shadow: 0 16px 34px rgba(0,0,0,.12);
+      min-width:140px;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    #yesBtn{
+      background: linear-gradient(135deg, var(--accent), #ff7aa7);
+      color:white;
+    }
+    #yesBtn:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+    #noBtn{
+      position:absolute;
+      background: linear-gradient(135deg, #111827, #374151);
+      color:white;
+      left: 64%;
+      top: 52%;
+      transform: translate(-50%,-50%);
+      user-select:none;
+    }
+
+    .hint{
+      min-height:26px;
+      margin-top:10px;
+      font-weight:800;
+      color:#6b7280;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Sección galería */
+    .hidden{ display:none !important; }
+    .gallery{
+      margin-top:18px;
+      border-top:1px dashed #f0b6cb;
+      padding-top:18px;
+      position:relative;
+      z-index:2;
+    }
+
+    .loveNote{
+      background:#fff;
+      border:1px solid #f2c0d3;
+      border-radius:18px;
+      padding:14px 14px;
+      box-shadow: 0 12px 28px rgba(255,59,122,.10);
+      margin:10px 0 14px;
+      font-weight:700;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:10px;
+    }
+    .grid img{
+      width:100%;
+      height:170px;
+      object-fit:cover;
+      border-radius:18px;
+      border:1px solid #ffffffaa;
+      box-shadow: 0 12px 30px rgba(0,0,0,.09);
+      transition: transform .15s ease;
+    }
+    .grid img:hover{ transform: scale(1.02); }
+
+    .footerRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+    .small{
+      font-size:13px;
+      opacity:.78;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid #f2c0d3;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,.08);
+    }
+
+    /* Confetti */
+    canvas#confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:3;
+    }
+
+    /* Mini cinta/“lazito” dentro de la tarjeta */
+    .ribbon{
+      position:absolute;
+      top:18px;
+      right:-52px;
+      transform: rotate(18deg);
+      background: linear-gradient(135deg, #ff4d8b, #ff9bbf);
+      color:#fff;
+      padding:10px 60px;
+      font-weight:900;
+      letter-spacing:.04em;
+      box-shadow: 0 16px 34px rgba(255,59,122,.22);
+      z-index:2;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="deco" aria-hidden="true">
+    <div class="corner tl">🎀🌹</div>
+    <div class="corner tr">🌸🎀</div>
+    <div class="corner bl">🌹💐</div>
+    <div class="corner br">💐🎀</div>
+  </div>
+
+  <main class="card" role="main" aria-live="polite">
+    <div class="sparkle"></div>
+    <div class="ribbon">LOVE</div>
+
+    <div class="badge">💌 San Valentín <span style="opacity:.6">|</span> <span id="today"></span></div>
+
+    <h1>¿Denisse amor mio quieres ser mi valentin? 💘</h1>
+    <p>
+      Te hice esta mini sorpresa porque contigo todo tiene más sentido.
+      <br/>Solo hay dos botones… pero uno es medio travieso 😅
+    </p>
+
+    <div class="btnRow" id="arena">
+      <button id="yesBtn">Sí</button>
+      <button id="noBtn" aria-label="No (escurridizo)">No</button>
+    </div>
+
+    <div class="hint" id="hint"></div>
+
+    <section class="gallery hidden" id="gallery">
+      <h2 style="margin:0 0 6px; font-size:20px;">Nosotros 📸</h2>
+      <div class="loveNote" id="loveNote">
+        Sabía que dirías que sí… 💖 <br/>
+        Gracias por ser mi lugar bonito. 🌹
+      </div>
+
+      <div class="grid" id="photoGrid"></div>
+
+      <div class="footerRow">
+        <div class="small">🎵 La música se activa al tocar “Sí”. Si no suena, usa “Reproducir”.</div>
+        <button class="pill" id="playBtn" type="button">🎶 Reproducir / Pausar</button>
+      </div>
+    </section>
+
+    <!-- Música local: coloca tu mp3 en assets/audio/cancion.mp3 -->
+    <audio id="bgm" preload="auto" loop>
+      <source src="assets/audio/cancion.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio HTML5.
+    </audio>
+  </main>
+
+  <script>
+    // Fecha fija
+    document.getElementById("today").textContent = "14 de febrero";
+
+    // Corazones flotando
+    const hearts = document.getElementById("hearts");
+    const heartChars = ["💗","💖","💘","💝","💞","💕"];
+    for(let i=0;i<28;i++){
+      const s = document.createElement("div");
+      s.className = "heart";
+      s.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      s.style.left = Math.random()*100 + "vw";
+      s.style.top = (55 + Math.random()*70) + "vh";
+      s.style.animationDuration = (7 + Math.random()*12) + "s";
+      s.style.animationDelay = (-Math.random()*12) + "s";
+      s.style.fontSize = (14 + Math.random()*18) + "px";
+      hearts.appendChild(s);
+    }
+
+    // Botones + frases
+    const arena = document.getElementById("arena");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const hint = document.getElementById("hint");
+
+    const messages = [
+      "oye como que no ?",
+      "mmm piensalo mejor amor",
+      "amor enserio ? asi en serio ?",
+      "sabes que ?"
+    ];
+    let noHoverCount = 0;
+
+    // bloquear click en NO
+    noBtn.addEventListener("click", (e)=>{ e.preventDefault(); e.stopPropagation(); });
+
+    function moveNoButton(){
+      const rect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const padding = 10;
+
+      const maxX = rect.width - btnRect.width - padding;
+      const maxY = rect.height - btnRect.height - padding;
+
+      const x = Math.max(padding, Math.random() * maxX);
+      const y = Math.max(padding, Math.random() * maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "translate(0,0)";
+    }
+
+    noBtn.addEventListener("mouseenter", ()=>{
+      const msg = messages[Math.min(noHoverCount, messages.length-1)];
+      hint.textContent = msg;
+      noHoverCount++;
+
+      if(noHoverCount >= 4){
+        noBtn.classList.add("hidden");
+        hint.textContent = "Listo… solo queda una opción 😌💘";
+        return;
+      }
+      moveNoButton();
+    });
+
+    // Galería + música
+    const gallery = document.getElementById("gallery");
+    const photoGrid = document.getElementById("photoGrid");
+    const bgm = document.getElementById("bgm");
+    const playBtn = document.getElementById("playBtn");
+
+    // Cambia estos nombres según tus fotos reales en assets/photos/
+    const photos = ["01.jpg","02.jpg","03.jpg","04.jpg","05.jpg","06.jpg"];
+
+    function loadPhotos(){
+      photoGrid.innerHTML = "";
+      photos.forEach(name=>{
+        const img = document.createElement("img");
+        img.src = "assets/photos/" + name;
+        img.alt = "Foto " + name;
+        img.loading = "lazy";
+        photoGrid.appendChild(img);
+      });
+    }
+
+    // Música con fade-in (se activa al presionar "Sí")
+    function startMusic(){
+      bgm.volume = 0;
+      bgm.play().catch(()=>{});
+      let v = 0;
+      const fade = setInterval(()=>{
+        v += 0.02;
+        bgm.volume = Math.min(v, 0.65);
+        if(v >= 0.65) clearInterval(fade);
+      }, 120);
+    }
+
+    yesBtn.addEventListener("click", ()=>{
+      hint.textContent = "SÍÍÍ 💖💖💖";
+      gallery.classList.remove("hidden");
+      loadPhotos();
+      startMusic();
+      launchConfetti();
+      document.getElementById("arena").classList.add("hidden");
+    });
+
+    playBtn.addEventListener("click", ()=>{
+      if(bgm.paused) bgm.play().catch(()=>{});
+      else bgm.pause();
+    });
+
+    // Confetti
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    function resize(){
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    let confettiPieces = [];
+    function launchConfetti(){
+      confettiPieces = Array.from({length: 200}, ()=>({
+        x: Math.random()*canvas.width,
+        y: -20 - Math.random()*canvas.height*0.2,
+        r: 2 + Math.random()*4,
+        vy: 2 + Math.random()*5,
+        vx: -2 + Math.random()*4,
+        a: Math.random()*Math.PI*2,
+        va: -0.1 + Math.random()*0.2,
+        life: 240 + Math.random()*140
+      }));
+      animateConfetti();
+    }
+    function animateConfetti(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      confettiPieces.forEach(p=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.a += p.va;
+        p.life -= 1;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.a);
+        ctx.fillStyle = "rgba(255, 59, 122, 0.75)";
+        ctx.fillRect(-p.r, -p.r, p.r*2.2, p.r*2.2);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p=>p.life>0 && p.y < canvas.height+40);
+      if(confettiPieces.length) requestAnimationFrame(animateConfetti);
+      else ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+
+    // para que left/top funcionen como coordenadas del contenedor
+    arena.style.position = "relative";
+    noBtn.style.position = "absolute";
+  </script>
+</body>
+</html>
+
